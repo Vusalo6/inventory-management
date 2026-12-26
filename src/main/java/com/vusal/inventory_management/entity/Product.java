@@ -40,12 +40,12 @@ public class Product {
     private Integer stockQuantity;
 
     //Category product relationship
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id",nullable = false)
     private Category category;
 
     //Supplier product relationship
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "supplier_id",nullable = false)
     private Supplier supplier;
 
