@@ -35,10 +35,10 @@ public interface productRepo extends JpaRepository<Product,Long> {
             @Param("stockQuantity") Integer stockQuantity
     );
     @Query("""
-     SELECT p
-     FROM Product p
-     WHERE p.price>:price
-     AND p.stockQuantity>:stockQuantity
+     SELECT z
+     FROM Product z
+     WHERE z.price>:price
+     AND z.stockQuantity>:stockQuantity
 """)
     List<Product> findProductGreaterThanPriceAndQuantity(
             @Param("price")BigDecimal price,
