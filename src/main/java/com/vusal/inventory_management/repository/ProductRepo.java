@@ -9,9 +9,8 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Optional;
 
-public interface productRepo extends JpaRepository<Product,Long> {
+public interface ProductRepo extends JpaRepository<Product,Long> {
     List<Product> findProductByName(String name);
     List<Product> findByPriceGreaterThan(BigDecimal price);
     List<Product> findByPriceLessThan(BigDecimal price);

@@ -1,4 +1,5 @@
 package com.vusal.inventory_management.entity;
+import com.vusal.inventory_management.ProductStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -28,6 +29,10 @@ public class Product {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Id
     private Long id;
+
+    @Column(nullable = false)
+    @Enumerated(EnumType.STRING)
+    private ProductStatus productStatus = ProductStatus.ACTIVE;
 
     @Column(nullable = false,precision = 12,scale = 2)
     @NotNull
