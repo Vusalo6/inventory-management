@@ -6,6 +6,8 @@ import com.vusal.inventory_management.entity.Product;
 import com.vusal.inventory_management.entity.Supplier;
 import org.springframework.stereotype.Component;
 import records.RequestRecords.ProductRequest;
+import records.RequestRecords.ProductResponse;
+
 @Component
 public class ProductMapper {
 
@@ -20,6 +22,38 @@ public class ProductMapper {
        product.setStockQuantity(request.stockQuantity());
        return product;
    }
+
+   public ProductRequest toRequest(Product product){
+       ProductRequest productRequest = new ProductRequest(product.getName(), product.getCategory().getId(),
+               product.getSupplier().getId(),
+               product.getPrice(), product.getStockQuantity());
+       return productRequest;
+   }
+
+   public void updateEntityFromRequest(Product existingProduct, ProductRequest requestedProduct,Supplier supplier,Category category){
+       existingProduct.setSupplier(supplier);
+       existingProduct.setCategory(category);
+       existingProduct.setPrice(requestedProduct.price());
+       existingProduct.setStockQuantity(requestedProduct.stockQuantity());
+       existingProduct.setName(requestedProduct.name());
+   }
+    public ProductResponse toResponse(Product product) {
+
+        return new ProductResponse(
+                product.getId(),
+                product.getName(),
+                product.getPrice(),
+                product.getStockQuantity(),
+                product.getProductStatus(),
+
+                product.getCategory().getId(),
+                product.getCategory().getName(),
+
+                product.getSupplier().getId(),
+                product.getSupplier().getName()
+        );
+    }
+
 
 
 

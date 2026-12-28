@@ -1,5 +1,6 @@
 package com.vusal.inventory_management.service;
 
+import com.vusal.inventory_management.Exception.NothingHasChanged;
 import com.vusal.inventory_management.Exception.ResourceNotFoundException;
 import com.vusal.inventory_management.ProductStatus;
 import com.vusal.inventory_management.entity.Category;
@@ -12,8 +13,10 @@ import com.vusal.inventory_management.repository.SupplierRepo;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import records.RequestRecords.ProductRequest;
+import records.RequestRecords.ProductResponse;
 
 import java.util.List;
+import java.util.Objects;
 
 
 @Service
@@ -53,21 +56,7 @@ public class ProductService {
        Supplier supplier = supplierRepo.findById(product.supplierId()).
                orElseThrow(()->new ResourceNotFoundException("Wrong supplier id"));
 
-
-
-
       return productRepo.save(productMapper.toEntity(product,category,supplier));
-
-
-
-
-//       if(categoryRepo.findById(product.categoryId())==null){
-//           throw new ResourceNotFoundException("Wrong category id");
-//       } else if (supplierRepo.findById(product.supplierId())==null) {
-//           throw new ResourceNotFoundException("Wrong supplier id");
-//
-//       }
-
 
    }
    @Transactional
@@ -83,5 +72,32 @@ public class ProductService {
        product.setProductStatus(ProductStatus.ARCHIVED);
    }
 
+   @Transactional
+   public ProductResponse updateProduct(Long id, ProductRequest productRequest){
+      Product existingProduct =  productRepo.findById(id).
+              orElseThrow(()->new ResourceNotFoundException("Product not found"));
 
-}
+     if (hasChanges(existingProduct,productRequest) != true){
+        return productMapper.toResponse(existingProduct);
+     }
+
+       Category category = categoryRepo.findById(productRequest.categoryId()).orElseThrow(()->new ResourceNotFoundException("Product category do not exist"));
+       Supplier supplier =supplierRepo.findById(productRequest.supplierId()).orElseThrow(()->new ResourceNotFoundException("Product supplier do not exist"));
+       productMapper.updateEntityFromRequest(existingProduct,productRequest,supplier,category);
+       return productMapper.toResponse(existingProduct);
+
+
+       }
+    private boolean hasChanges(Product existing, ProductRequest request) {
+
+        return !Objects.equals(existing.getName(), request.name())
+                || existing.getPrice().compareTo(request.price()) != 0
+                || !Objects.equals(existing.getStockQuantity(), request.stockQuantity())
+                || !Objects.equals(existing.getCategory().getId(), request.categoryId())
+                || !Objects.equals(existing.getSupplier().getId(), request.supplierId());
+    }
+
+   }
+
+
+
