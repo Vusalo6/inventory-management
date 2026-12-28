@@ -33,7 +33,7 @@ public class Supplier {
 
 
     @NotBlank
-    @Column(length = 30,nullable = false,unique = true)
+    @Column(length = 20,nullable = false,unique = true)
     @Email
     private String email;
 

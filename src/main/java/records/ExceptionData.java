@@ -1,4 +1,4 @@
-package com.vusal.inventory_management;
+package records;
 
 import java.time.LocalDateTime;
 

@@ -21,7 +21,7 @@ import java.util.List;
 @Setter
 public class Product {
 
-    @Column(length = 30,nullable = false)
+    @Column(length = 15,nullable = false)
     @NotBlank
     private String name;
 
@@ -47,11 +47,13 @@ public class Product {
     //Category product relationship
     @ManyToOne(optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "category_id",nullable = false)
+    @NotNull
     private Category category;
 
     //Supplier product relationship
     @ManyToOne(optional = false,fetch = FetchType.LAZY)
     @JoinColumn(name = "supplier_id",nullable = false)
+    @NotNull
     private Supplier supplier;
 
     //OrderItem - product relationship

@@ -1,6 +1,6 @@
 package com.vusal.inventory_management.Exception;
 
-import com.vusal.inventory_management.ExceptionData;
+import records.ExceptionData;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
