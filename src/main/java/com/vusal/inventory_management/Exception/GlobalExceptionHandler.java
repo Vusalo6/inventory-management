@@ -1,5 +1,6 @@
 package com.vusal.inventory_management.Exception;
 
+import org.aspectj.weaver.ast.Not;
 import records.ExceptionData;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,7 +17,6 @@ public class GlobalExceptionHandler {
         ExceptionData exceptionData = new ExceptionData(404,m.getMessage(), LocalDateTime.now());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(exceptionData);
 
-
-
     }
+
 }
