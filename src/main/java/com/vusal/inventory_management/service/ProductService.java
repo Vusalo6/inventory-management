@@ -12,8 +12,6 @@ import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import records.RequestRecords.ProductRequest;
 import records.RequestRecords.ProductResponse;
-
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -40,8 +38,10 @@ public class ProductService {
    }
 
    public Product getProductById(Long id) {
-       return productRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Product Not Found"));
+       return productRepo.findById(id)
+               .orElseThrow(() -> new ResourceNotFoundException("Product Not Found"));
    }
+
    public List<ProductResponse> getAllProducts(){
       List<Product> products = productRepo.findAll();
       List<ProductResponse> responses = new ArrayList<>();
